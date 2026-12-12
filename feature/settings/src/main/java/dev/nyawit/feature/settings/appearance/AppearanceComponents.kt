@@ -68,19 +68,6 @@ import dev.nyawit.domain.appearance.colorRoles
 import dev.nyawit.domain.appearance.visualSpecOf
 import dev.nyawit.feature.settings.R
 
-/** One lazy-list row of the Appearance editor's left column. */
-private sealed interface AppearanceListItem {
-    data class Header(val category: ThemeStyleCategory, val styles: List<ThemeStyle>) : AppearanceListItem
-    data class RowCards(val styles: List<ThemeStyle>) : AppearanceListItem
-}
-
-/**
- * Two-column TV Appearance Studio:
- * - Left: Dark / Light ThemeStyle selector where each card renders using THAT style's own
- *   dedicated [ThemeStyleComponent] (no shared custom style widget) + tile & clock controls.
- * - Right: Pinned live preview using [NyawitTheme] + active style trait badges.
- */
-
 /**
  * Self-previewing card rendered using THAT [style]'s own dedicated [ThemeStyleComponent]
  * (`Backdrop` + `CarouselCard`) so every card showcases its own unique component design.
