@@ -138,3 +138,53 @@ ls .nyawit-skill/SKILL.md .nyawit-skill/modules/ .nyawit-skill/platforms/
 (replace `.nyawit-skill` with `~/.nyawit-skill` for a global install).
 
 Then test it by giving the agent a small Kotlin task, e.g. "add a unit test for this function". A correctly linked agent will name the module it loaded (for that task: `modules/07-unit-test.md`) and finish with a verification checklist.
+
+## Framework selection and auto-detection
+
+Platform guidance never mixes. The installer detects the project framework
+from its build files (Gradle plugins, version catalog, AndroidManifest) and
+installs **only that framework's platform module** — a Ktor project gets
+`platforms/ktor-server.md`, not Android rules. Android TV (leanback) and
+Wear OS are detected from the manifest.
+
+```bash
+bunx github:nyawit-dev/nyawit-skill                      # auto-detect
+bunx github:nyawit-dev/nyawit-skill --framework spring   # choose explicitly
+bunx github:nyawit-dev/nyawit-skill --framework all      # install every platform
+```
+
+Frameworks: `android`, `android-tv`, `wear-os`, `ktor`, `kmp`,
+`compose-multiplatform`, `spring`, `cli`, `wasm`, `desktop`, `web-js`,
+`micronaut`, `quarkus`, `serverless`, `data-batch`, `gradle-plugin`,
+`intellij-plugin`, `chat-bot`, `game`, `native`, `grpc`. Presets imply their
+framework. The choice is recorded as `framework:` in
+`.nyawit-skill/config.md` and stated in `AGENTS.md`. If nothing is detected
+(empty/new project), all platforms are installed and the installer says so.
+
+## Language pack
+
+```bash
+bunx github:nyawit-dev/nyawit-skill --lang id
+```
+
+Installs the Indonesian pack; anything not yet translated falls back to English.
+
+## Shareable choice profiles
+
+```bash
+bunx github:nyawit-dev/nyawit-skill export-profile team.json
+bunx github:nyawit-dev/nyawit-skill import-profile team.json
+```
+
+Exports the recorded choices so a team shares one consistent configuration.
+
+## GitHub Action
+
+```yaml
+- uses: nyawit-dev/nyawit-skill@v2
+  with:
+    preset: android-app
+    choices: --di koin --set strictness=strict
+```
+
+Installs the skill into the workspace so AI reviewers in CI follow it.

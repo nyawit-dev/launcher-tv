@@ -1,5 +1,6 @@
 package dev.nyawit.core.ui.designsystem
 
+import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -41,7 +42,14 @@ fun ThemeBackdrop(
         blurDp = blurDp,
     )
 
-    Box(modifier = modifier.fillMaxSize()) {
+    // Crossfade on style change instead of a hard cut; thumbnails stay instant.
+    Crossfade(
+        targetState = activeStyle,
+        animationSpec = Motion.fadeSpec,
+        label = "backdropStyle",
+        modifier = modifier,
+    ) { _ ->
+    Box(modifier = Modifier.fillMaxSize()) {
         component.Backdrop(roles = roles, modifier = Modifier.fillMaxSize())
 
         if (imageBitmap != null) {
@@ -65,5 +73,6 @@ fun ThemeBackdrop(
                     ),
             )
         }
+    }
     }
 }

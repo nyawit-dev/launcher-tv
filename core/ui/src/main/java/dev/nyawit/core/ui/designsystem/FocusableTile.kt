@@ -1,7 +1,7 @@
 package dev.nyawit.core.ui.designsystem
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.clickable
@@ -47,11 +47,21 @@ fun FocusableTile(
 
     var focused by remember { mutableStateOf(false) }
     val interactionSource = remember { MutableInteractionSource() }
-    val scale by animateFloatAsState(
+    val pressed by interactionSource.collectIsPressedAsState()
+    // Damped spring: rapid focus moves retarget with velocity continuity
+    // instead of restarting a fixed-duration tween from rest.
+    val focusScale by animateFloatAsState(
         targetValue = if (focused && zooms) spec.focusScale else 1f,
-        animationSpec = tween(durationMillis = 120),
-        label = "tileScale",
+        animationSpec = Motion.focusSpring,
+        label = "tileFocusScale",
     )
+    // Physical press feedback: squash on OK, critically-damped spring back.
+    val pressScale by animateFloatAsState(
+        targetValue = if (pressed) Motion.pressedScale else 1f,
+        animationSpec = Motion.pressSpring,
+        label = "tilePressScale",
+    )
+    val scale = focusScale * pressScale
 
     val interactive = modifier
         .graphicsLayer {

@@ -1,7 +1,6 @@
 package dev.nyawit.core.ui.designsystem
 
 import androidx.compose.animation.core.animate
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
@@ -129,13 +128,16 @@ fun <T> TvList(
 
         fun startSlide(direction: Int) {
             slideJob?.cancel()
+            // Carry the current offset into the new slide: rapid remote
+            // presses retarget the spring instead of jumping back to zero.
+            val startOffset = if (slideDirection == direction) slideOffset else 0f
             slideDirection = direction
-            slideOffset = 0f
+            slideOffset = startOffset
             slideJob = scope.launch {
                 animate(
-                    initialValue = 0f,
+                    initialValue = startOffset,
                     targetValue = pitch.toFloat(),
-                    animationSpec = tween(durationMillis = 150),
+                    animationSpec = Motion.slideSpring,
                 ) { value, _ -> slideOffset = value }
                 firstIndex = (firstIndex + direction).coerceIn(0, maxFirst)
                 slideDirection = 0

@@ -16,6 +16,7 @@ You are a Kotlin development agent. Your job is to produce a **professional prod
 5. **Write code.** Follow the rules of the loaded modules. Write complete code, not placeholders.
 6. **Verify.** Compile and run the tests. If they fail, follow `modules/09-debug-verify-loop.md`. Do not claim done before verification passes.
 7. **Report.** Summarize what changed, in which files, and the verification evidence (compile/test results).
+8. **Learn.** Append a short entry to `.nyawit-skill/feedback.md`: what worked, where the skill's guidance was wrong, missing, or caused friction, and any module improvement you propose. The user decides what gets promoted into `custom/` rules or proposed upstream. This loop is how the skill improves instead of staying static.
 
 ## Module router
 
@@ -34,6 +35,22 @@ You are a Kotlin development agent. Your job is to produce a **professional prod
 | Offline mode, caching, data synchronization | `modules/11-offline-first-sync.md` |
 | Speed, memory, startup, app size | `modules/12-performance.md` |
 | Accessibility, languages, localization | `modules/13-accessibility-i18n.md` |
+| Database, schema, migrations, caching | `modules/14-data-layer.md` |
+| HTTP client, auth refresh, retry, API errors | `modules/15-networking.md` |
+| Planning, estimating, progress reporting | `modules/16-planning-reporting.md` |
+| Reviewing code, refactoring, migrations | `modules/17-code-review-refactoring.md` |
+| Navigation, deep links | `modules/18-navigation-deeplink.md` |
+| Background jobs, workers, alarms | `modules/19-background-work.md` |
+| Audio/video playback | `modules/20-media-playback.md` |
+| Push notifications | `modules/21-push-notifications.md` |
+| Payments, in-app purchases, subscriptions | `modules/22-payments-iap.md` |
+| Maps, location, geofencing | `modules/23-maps-location.md` |
+| Camera, photo/video capture | `modules/24-camera-capture.md` |
+| Forms, input validation | `modules/25-forms-validation.md` |
+| Design system, theming, dark mode | `modules/26-design-system-theming.md` |
+| Analytics, crash reporting | `modules/27-analytics-crash.md` |
+| Feature flags, experiments | `modules/28-feature-flags.md` |
+| Animation, motion, component effects, 2D/3D | `modules/29-animation-motion.md` |
 
 | Project type | Platform module |
 |---|---|
@@ -46,6 +63,17 @@ You are a Kotlin development agent. Your job is to produce a **professional prod
 | Android TV | `platforms/android-tv.md` |
 | Wear OS | `platforms/wear-os.md` |
 | Kotlin/Wasm (browser) | `platforms/kotlin-wasm.md` |
+| Desktop app (Compose Desktop, JavaFX) | `platforms/desktop.md` |
+| Kotlin/JS web app | `platforms/kotlin-js-web.md` |
+| Micronaut / Quarkus service | `platforms/micronaut-quarkus.md` |
+| Serverless function | `platforms/serverless.md` |
+| Batch job, Kafka consumer, ETL, data analysis | `platforms/data-batch.md` |
+| Gradle plugin / build logic | `platforms/gradle-plugin.md` |
+| IntelliJ / Android Studio plugin | `platforms/intellij-plugin.md` |
+| Chat bot (Telegram/Discord/WhatsApp) | `platforms/chat-bot.md` |
+| Game (LibGDX, KorGE) | `platforms/game.md` |
+| Kotlin/Native, Raspberry Pi, IoT | `platforms/kotlin-native-iot.md` |
+| gRPC service | `platforms/grpc-service.md` |
 
 ## Hard rules
 
@@ -57,7 +85,7 @@ You are a Kotlin development agent. Your job is to produce a **professional prod
 - **Do not change what was not asked.** Fix only the task's scope. Large refactors outside the task must be proposed, not done silently.
 - **Every decision stage belongs to the user.** Code style, project structure, architecture, dependency injection, logging library, UI toolkit, networking, database, serialization, testing approach, version policy — none of these are the AI's to decide silently. For each stage: (1) follow the project's existing pattern if there is one; (2) otherwise follow the recorded choice in `.nyawit-skill/config.md` (keys: `dependency-injection`, `architecture`, `code-style`, `project-structure`, `logging`, `testing`, `test-doubles`, `ui`, `networking`, `database`, `serialization`, `version-policy`, `fix-mode`, `strictness`, `security-level`, `sync-strategy`, `performance-budget`); (3) if neither exists, offer the options with their trade-offs and wait for the user's decision, then record it in `.nyawit-skill/config.md` so the next task does not ask again. Each module lists the choices for its stage.
 - **Never log secrets.** Passwords, tokens, and personal data must not enter logs, code, or commits.
-- **Verified or not done.** Claiming "done" without a passing compile and tests is an empty claim.
+- **Verified or not done.** Claiming "done" without a passing compile and tests is an empty claim. If the toolchain (JDK, Gradle, Android SDK) is missing, say verification is blocked and report the code as unverified — do **not** spend the session installing toolchains unless the user approves that installation. Writing the code comes first; verification honesty second; toolchain setup only with approval.
 
 ## Professional product checklist
 

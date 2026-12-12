@@ -13,3 +13,5 @@ test-doubles: fake
 code-style: official
 project-structure: feature-first
 strictness: balanced
+
+framework: android-tv

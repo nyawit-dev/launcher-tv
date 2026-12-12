@@ -2,8 +2,6 @@ package dev.nyawit.feature.home
 
 import android.graphics.Bitmap
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -44,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.nyawit.core.ui.designsystem.AppIcons
 import dev.nyawit.core.ui.designsystem.LocalThemeVisualSpec
+import dev.nyawit.core.ui.designsystem.Motion
 import dev.nyawit.core.ui.designsystem.TvCenterCarousel
 import dev.nyawit.domain.appearance.Appearance
 import dev.nyawit.domain.appearance.TileStyle
@@ -286,7 +285,7 @@ internal fun AppCardContent(
 
     val textColor by animateColorAsState(
         targetValue = if (isFocused) MaterialTheme.colorScheme.inverseOnSurface else MaterialTheme.colorScheme.onSurface,
-        animationSpec = spring(stiffness = Spring.StiffnessMedium),
+        animationSpec = Motion.colorSpring,
         label = "cardText",
     )
 

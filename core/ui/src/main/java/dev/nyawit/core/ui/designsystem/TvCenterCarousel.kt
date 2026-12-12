@@ -1,8 +1,6 @@
 package dev.nyawit.core.ui.designsystem
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -111,10 +109,7 @@ fun <T> TvCenterCarousel(
                 logicalTarget += step
                 ringPosition.animateTo(
                     targetValue = logicalTarget,
-                    animationSpec = spring(
-                        dampingRatio = 0.90f,
-                        stiffness = Spring.StiffnessMedium,
-                    ),
+                    animationSpec = Motion.carouselSpring,
                 )
             }
         }

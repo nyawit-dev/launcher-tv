@@ -1,7 +1,6 @@
 package dev.nyawit.feature.settings.appearance
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -50,6 +49,7 @@ import androidx.compose.ui.unit.sp
 import dev.nyawit.core.ui.designsystem.AppIcons
 import dev.nyawit.core.ui.designsystem.FocusableTile
 import dev.nyawit.core.ui.designsystem.LocalThemeStyleComponent
+import dev.nyawit.core.ui.designsystem.Motion
 import dev.nyawit.core.ui.designsystem.LocalThemeVisualSpec
 import dev.nyawit.core.ui.designsystem.NyawitTheme
 import dev.nyawit.core.ui.designsystem.StyledPanel
@@ -417,7 +417,7 @@ private fun ThemeStyleCard(
     val interactionSource = remember { MutableInteractionSource() }
     val scale by animateFloatAsState(
         targetValue = if (focused) 1.05f else 1f,
-        animationSpec = tween(durationMillis = 120),
+        animationSpec = Motion.focusSpring,
         label = "styleCardScale",
     )
 
