@@ -52,7 +52,7 @@ fun FocusableTile(
     // instead of restarting a fixed-duration tween from rest.
     val focusScale by animateFloatAsState(
         targetValue = if (focused && zooms) spec.focusScale else 1f,
-        animationSpec = Motion.focusSpring,
+        animationSpec = focusSpec(),
         label = "tileFocusScale",
     )
     // Physical press feedback: squash on OK, critically-damped spring back.

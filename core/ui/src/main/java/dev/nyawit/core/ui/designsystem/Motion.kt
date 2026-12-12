@@ -1,5 +1,11 @@
 package dev.nyawit.core.ui.designsystem
 
+import android.provider.Settings
+import androidx.compose.animation.core.snap
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.SpringSpec
 import androidx.compose.animation.core.TweenSpec
@@ -71,3 +77,27 @@ object Motion {
     /** Pressed scale factor: a hint of squash, volume-feel preserved by the spring return. */
     const val pressedScale: Float = 0.96f
 }
+
+/**
+ * True when the user disabled animations system-wide
+ * (Settings.Global.ANIMATOR_DURATION_SCALE == 0). Interactive components
+ * snap instead of springing, respecting vestibular safety.
+ */
+@Composable
+fun rememberReducedMotion(): Boolean {
+    val context = LocalContext.current
+    return remember(context) {
+        runCatching {
+            Settings.Global.getFloat(
+                context.contentResolver,
+                Settings.Global.ANIMATOR_DURATION_SCALE,
+                1f,
+            ) == 0f
+        }.getOrDefault(false)
+    }
+}
+
+/** Focus spring, or an instant snap when reduced motion is on. */
+@Composable
+fun focusSpec(): androidx.compose.animation.core.AnimationSpec<Float> =
+    if (rememberReducedMotion()) snap() else Motion.focusSpring
