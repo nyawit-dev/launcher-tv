@@ -431,7 +431,7 @@ private fun BottomClock(state: HomeState) {
     }
 }
 
-private fun WeatherCondition.icon(): ImageVector = when (this) {
+internal fun WeatherCondition.icon(): ImageVector = when (this) {
     WeatherCondition.CLEAR -> AppIcons.Sun
     WeatherCondition.CLOUDY,
     WeatherCondition.FOG,
