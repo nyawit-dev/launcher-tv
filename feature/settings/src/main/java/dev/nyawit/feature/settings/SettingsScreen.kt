@@ -106,6 +106,15 @@ fun SettingsScreen(
                         .padding(10.dp)
                         .verticalScroll(rememberScrollState())
                         .focusRestorer(railFocusRequesters.getValue(selected))
+                        .focusProperties {
+                            onExit = {
+                                if (requestedFocusDirection == FocusDirection.Down ||
+                                    requestedFocusDirection == FocusDirection.Up
+                                ) {
+                                    cancelFocusChange()
+                                }
+                            }
+                        }
                         .focusGroup(),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
@@ -191,9 +200,15 @@ fun SettingsScreen(
                     .onFocusChanged { detailHasFocus = it.hasFocus }
                     .focusProperties {
                         onExit = {
-                            if (requestedFocusDirection == FocusDirection.Left) {
-                                cancelFocusChange()
-                                runCatching { railFocusRequesters[selected]?.requestFocus() }
+                            when (requestedFocusDirection) {
+                                FocusDirection.Left -> {
+                                    cancelFocusChange()
+                                    runCatching { railFocusRequesters[selected]?.requestFocus() }
+                                }
+                                FocusDirection.Right,
+                                FocusDirection.Up,
+                                FocusDirection.Down -> cancelFocusChange()
+                                else -> Unit
                             }
                         }
                     },
