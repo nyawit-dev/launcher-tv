@@ -10,6 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import dev.nyawit.domain.appearance.ThemeAppearance
 import dev.nyawit.domain.appearance.colorRoles
@@ -49,7 +50,7 @@ fun ThemeBackdrop(
         label = "backdropStyle",
         modifier = modifier,
     ) { _ ->
-    Box(modifier = Modifier.fillMaxSize()) {
+    Box(modifier = Modifier.fillMaxSize().graphicsLayer { }) {
         component.Backdrop(roles = roles, modifier = Modifier.fillMaxSize())
 
         if (imageBitmap != null) {
