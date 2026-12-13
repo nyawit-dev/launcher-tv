@@ -85,9 +85,12 @@ private suspend fun decodeStyleBackdrop(
     blurDp: Int,
 ): ImageBitmap? = withContext(Dispatchers.IO) {
     runCatching {
-        val options = BitmapFactory.Options().apply {
-            inSampleSize = if (thumbnail) 4 else 1
-        }
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeResource(context.resources, styleBackdropResource(style), bounds)
+        val targetWidth = if (thumbnail) 320 else 1280
+        var sample = 1
+        while (bounds.outWidth / (sample * 2) >= targetWidth) sample *= 2
+        val options = BitmapFactory.Options().apply { inSampleSize = sample }
         val decoded = BitmapFactory.decodeResource(
             context.resources,
             styleBackdropResource(style),

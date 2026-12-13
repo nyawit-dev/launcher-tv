@@ -50,21 +50,21 @@ fun FocusableTile(
     val pressed by interactionSource.collectIsPressedAsState()
     // Damped spring: rapid focus moves retarget with velocity continuity
     // instead of restarting a fixed-duration tween from rest.
-    val focusScale by animateFloatAsState(
+    val focusScaleState = animateFloatAsState(
         targetValue = if (focused && zooms) spec.focusScale else 1f,
         animationSpec = focusSpec(),
         label = "tileFocusScale",
     )
     // Physical press feedback: squash on OK, critically-damped spring back.
-    val pressScale by animateFloatAsState(
+    val pressScaleState = animateFloatAsState(
         targetValue = if (pressed) Motion.pressedScale else 1f,
         animationSpec = Motion.pressSpring,
         label = "tilePressScale",
     )
-    val scale = focusScale * pressScale
 
     val interactive = modifier
         .graphicsLayer {
+            val scale = focusScaleState.value * pressScaleState.value
             scaleX = scale
             scaleY = scale
         }

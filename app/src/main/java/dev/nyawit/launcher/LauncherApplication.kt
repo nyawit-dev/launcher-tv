@@ -14,6 +14,28 @@ class LauncherApplication : Application() {
         AppGraph(this).also { graphInitialized = true }
     }
 
+    override fun onCreate() {
+        super.onCreate()
+        installLocalCrashLog()
+    }
+
+    private fun installLocalCrashLog() {
+        val previous = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { thread, error ->
+            runCatching {
+                val dir = java.io.File(filesDir, "crash-logs").apply { mkdirs() }
+                val stamp = java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.US)
+                    .format(java.util.Date())
+                java.io.File(dir, "crash-$stamp.txt").writeText(
+                    android.util.Log.getStackTraceString(error),
+                )
+                dir.listFiles()?.sortedByDescending { it.lastModified() }
+                    ?.drop(5)?.forEach { it.delete() }
+            }
+            previous?.uncaughtException(thread, error)
+        }
+    }
+
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
         if (!graphInitialized) return
